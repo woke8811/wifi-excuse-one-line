@@ -9,6 +9,8 @@ import os
 LINE = "I didn't drop you; I briefly died of embarrassment after carrying 47 devices, your neighbor's microwave, and three walls that clearly hate me."
 MAX_CHARS = 200
 # No separate word limit for this bounty; character limit applies.
+# Router-specific details are what make the excuse land.
+REQUIRED_WORDS = ("devices", "microwave", "walls")
 
 
 def validate(line: str) -> str:
@@ -18,6 +20,8 @@ def validate(line: str) -> str:
     assert "\n" not in cleaned and "\r" not in cleaned, "entry must be a single line"
     assert len(cleaned) <= MAX_CHARS, f"{len(cleaned)} chars exceeds {MAX_CHARS}"
     # Character count above is the binding constraint here.
+    for word in REQUIRED_WORDS:
+        assert word in cleaned, f"excuse must mention {word}"
     return cleaned
 
 
